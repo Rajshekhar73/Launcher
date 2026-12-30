@@ -1,0 +1,281 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphism Launcher & Dynamic Island</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Mobile Frame Container */
+        .phone-screen {
+            position: relative;
+            width: 360px;
+            height: 740px;
+            border-radius: 45px;
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 8px #111;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* Dynamic Island */
+        .dynamic-island {
+            width: 110px;
+            height: 32px;
+            background: #000;
+            border-radius: 20px;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .dynamic-island.expanded {
+            width: 310px;
+            height: 80px;
+            border-radius: 30px;
+            padding: 12px 20px;
+        }
+
+        .island-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .island-camera {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1a1a2e;
+            border: 2px solid #2b2b40;
+        }
+
+        .island-content {
+            display: none;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .dynamic-island.expanded .island-content {
+            display: flex;
+            opacity: 1;
+        }
+
+        .dynamic-island.expanded .island-dot,
+        .dynamic-island.expanded .island-camera {
+            display: none;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Top Widgets Area */
+        .widgets-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .widget {
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 140px;
+        }
+
+        .clock-time {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .clock-date {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .weather-temp {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        /* App Grid */
+        .app-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px 12px;
+            margin-top: 32px;
+        }
+
+        .app-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .app-item:active {
+            transform: scale(0.9);
+        }
+
+        .app-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+        }
+
+        .app-label {
+            font-size: 0.72rem;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Bottom Dock */
+        .dock {
+            margin-top: auto;
+            width: 100%;
+            height: 82px;
+            border-radius: 28px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 12px;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-screen">
+        <!-- Dynamic Island (Click to Expand) -->
+        <div class="dynamic-island" id="dynamicIsland" onclick="toggleIsland()">
+            <div class="island-dot"></div>
+            <div class="island-camera"></div>
+
+            <div class="island-content">
+                <div>
+                    <div style="font-weight: 600; font-size: 0.95rem;">Now Playing</div>
+                    <div style="font-size: 0.75rem; opacity: 0.75;">Glass Theme • Lo-Fi</div>
+                </div>
+                <div style="font-size: 1.4rem;">🎵</div>
+            </div>
+        </div>
+
+        <!-- Glassmorphic Widgets -->
+        <div class="widgets-container">
+            <div class="widget glass">
+                <div style="font-size: 0.8rem; opacity: 0.8;">TIME</div>
+                <div>
+                    <div class="clock-time" id="clock">12:00</div>
+                    <div class="clock-date" id="date">Wed, Dec 30</div>
+                </div>
+            </div>
+
+            <div class="widget glass">
+                <div style="font-size: 0.8rem; opacity: 0.8;">WEATHER</div>
+                <div>
+                    <div class="weather-temp">22°C</div>
+                    <div style="font-size: 0.8rem; opacity: 0.85;">Clear Sky ☀️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Grid -->
+        <div class="app-grid">
+            <div class="app-item"><div class="app-icon glass">📸</div><span class="app-label">Camera</span></div>
+            <div class="app-item"><div class="app-icon glass">🖼️</div><span class="app-label">Gallery</span></div>
+            <div class="app-item"><div class="app-icon glass">🗺️</div><span class="app-label">Maps</span></div>
+            <div class="app-item"><div class="app-icon glass">⚙️</div><span class="app-label">Settings</span></div>
+            <div class="app-item"><div class="app-icon glass">📝</div><span class="app-label">Notes</span></div>
+            <div class="app-item"><div class="app-icon glass">📅</div><span class="app-label">Calendar</span></div>
+            <div class="app-item"><div class="app-icon glass">🎧</div><span class="app-label">Music</span></div>
+            <div class="app-item"><div class="app-icon glass">📁</div><span class="app-label">Files</span></div>
+        </div>
+
+        <!-- Glass Dock -->
+        <div class="dock glass">
+            <div class="app-icon glass" style="border-radius: 18px;">📞</div>
+            <div class="app-icon glass" style="border-radius: 18px;">💬</div>
+            <div class="app-icon glass" style="border-radius: 18px;">🌐</div>
+            <div class="app-icon glass" style="border-radius: 18px;">⚡</div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Dynamic Island expansion on click
+        function toggleIsland() {
+            const island = document.getElementById('dynamicIsland');
+            island.classList.toggle('expanded');
+        }
+
+        // Live Clock & Date
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+
+            const options = { weekday: 'short', month: 'short', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
+</pre>
+        </body>
+    </html>
